@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f7ff" />
+  <meta name="description" content="URL холбоосын аюулгүй байдлыг шалгах AI төслийн танилцуулга." />
+  <title>Linka — Холбоосоо шалга</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#scanner">Шалгах хэсэг рүү очих</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Linka нүүр хуудас">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 40 10v12c0 10-6.8 17.5-16 22C14.8 39.5 8 32 8 22V10L24 4Z" fill="currentColor"/><path d="M17.5 23.8a6.7 6.7 0 0 1 0-9.5l2.3-2.3a6.7 6.7 0 0 1 9.5 0m1.2 12.2a6.7 6.7 0 0 1 0 9.5l-2.3 2.3a6.7 6.7 0 0 1-9.5 0m-2.4-3.6 13.4-13.4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">linka<span class="brand-dot">.</span><small>LINK SAFETY</small></span>
+    </a>
+    <nav class="nav" aria-label="Үндсэн цэс"><a href="#how">Яаж шалгадаг вэ?</a><a href="#about">Төслийн тухай</a><a class="nav-cta" href="#scanner">Холбоос шалгах <span>↗</span></a></nav>
+    <button class="menu-toggle" aria-label="Цэс нээх" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> LINKA <span class="eyebrow-divider">/</span> AI LINK PROTECTION</div>
+        <h1>Холбоосоо<br /><span>тайван шалга.</span></h1>
+        <p class="hero-lede">Дарж нээхээсээ өмнө URL-ээ шалгаарай. Linka сэжигтэй шинжүүдийг илрүүлж, мэдээлэлтэй шийдвэр гаргахад тусална.</p>
+        <div class="scanner" id="scanner">
+          <form id="scan-form" novalidate>
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10 13.5 14 9.5m-6.5 7.2-1.2 1.2a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0m5.2-1.4 1.2-1.2a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <label class="sr-only" for="url-input">Шалгах вэб хаяг</label>
+            <input id="url-input" name="url" type="url" autocomplete="url" placeholder="Жишээ: https://example.com" aria-describedby="url-help" />
+            <button class="scan-button" type="submit"><span class="button-label">Шалгах</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          </form>
+          <div class="scanner-foot" id="url-help"><span class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 16 4.5v4.6c0 4-2.6 6.7-6 8.6-3.4-1.9-6-4.6-6-8.6V4.5l6-2.3Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7.3 9.8 1.8 1.8 3.8-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Нэвтрэх мэдээлэл шаардахгүй</span><span class="secure">HTTP · HTTPS</span></div>
+          <div class="scan-progress" id="scan-progress" aria-hidden="true"><span></span></div>
+          <div class="scan-message" id="scan-message" role="status" aria-live="polite" tabindex="-1"></div>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Хуудасны нийтэд нээлттэй мэдээллийг шинжилнэ. Таамаглал нь аюулгүй байдлын баталгаа биш.</p>
+        <section class="result-card" id="scan-result" aria-live="polite" aria-labelledby="result-title" tabindex="-1" hidden></section>
+      </div>
+      <div class="hero-art" role="img" aria-label="Linka холбоосын шинжүүдийг шинжилж байна">
+        <div class="art-glow"></div><div class="art-grid"></div>
+        <div class="scan-orbit orbit-outer"></div><div class="scan-orbit orbit-inner"></div>
+        <div class="browser-card">
+          <div class="browser-top"><div class="browser-dots"><i></i><i></i><i></i></div><span>linka / link scan</span><span class="browser-lock">⌑</span></div>
+          <div class="browser-content"><span class="browser-label">ТАНЬД ИРСЭН ХОЛБООС</span><div class="browser-url"><span>↗</span> verify-account-now.com</div><div class="feature-row"><span>URL бүтэц</span><div><i></i></div><b>Шинжилж байна</b></div><div class="feature-row"><span>Хуудасны шинж</span><div><i></i></div><b>26 үзүүлэлт</b></div><div class="browser-divider"></div><div class="browser-foot"><span class="browser-mini-shield">✓</span><span>Linka AI шинжилгээ</span><span class="browser-pulse"></span></div></div>
+        </div>
+        <div class="hero-shield"><svg viewBox="0 0 140 160" fill="none" aria-hidden="true"><path d="M70 7 126 28v43c0 37-24 62-56 80C38 133 14 108 14 71V28L70 7Z" fill="url(#shieldFill)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><path d="M47 75a23 23 0 1 1 46 0c0 13-10 22-23 22S47 88 47 75Z" fill="#fff" fill-opacity=".94"/><path d="M36 125c4-18 18-28 34-28s30 10 34 28" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="m58 75 8 8 17-19" stroke="#5ee4c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="shieldFill" x1="22" y1="22" x2="119" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#8a7cff"/><stop offset="1" stop-color="#5644d6"/></linearGradient></defs></svg></div>
+        <div class="float-chip chip-top"><span class="chip-icon">✦</span><span>URL шалгалт<small>Бүтцийн шинжилгээ</small></span></div>
+        <div class="float-chip chip-bottom"><span class="chip-check">✓</span><span>26 шинж<small>AI загварт дамжуулна</small></span></div>
+        <div class="art-caption"><span class="caption-dot"></span> LINKA INTELLIGENCE</div>
+      </div>
+      <div class="hero-bottom"><span>AI-ААР ДЭМЖИГДСЭН URL ШИНЖИЛГЭЭ</span><span>ЭНГИЙН · ТОДОРХОЙ · ТАЙЛБАРТАЙ</span></div>
+    </section>
+    <section class="below" id="how"><div class="below-heading"><div class="eyebrow">ЭНГИЙН · ИЛ ТОД · ТАЙЛБАРТАЙ</div><h2>Хэрхэн ажилладаг вэ?</h2></div><div class="steps"><article><span class="step-num">01</span><div class="step-icon lavender">↗</div><h3>Хаягаа оруул</h3><p>Зөвхөн домэйн эсвэл бүтэн вэб хаяг оруулна. Нэвтрэх мэдээлэл хэрэггүй.</p></article><article><span class="step-num">02</span><div class="step-icon peach">✳</div><h3>Загвар шинжилнэ</h3><p>URL болон нээлттэй HTML хуудасны 26 шинжийг XGBoost загвар үнэлнэ.</p></article><article><span class="step-num">03</span><div class="step-icon mint-bg">✓</div><h3>Мэдээлэлд тулгуурлан шийд</h3><p>Таамаглал нь баталгаа биш. Эргэлзээтэй бол холбоосыг нээхгүй байх нь зөв.</p></article></div></section>
+    <section class="about" id="about"><div class="about-icon">✦</div><div><div class="eyebrow">AI ACADEMY CHANGEMAKERS</div><h2>Хамтдаа илүү аюулгүй <span>цахим орчин.</span></h2><p>Бид URL болон хуудасны шинжүүдэд үндэслэн эрсдэлийг үнэлэх XGBoost загвар хөгжүүлж байна.</p></div><a href="#scanner" class="about-link" aria-label="Холбоос шалгах хэсэг рүү очих">↑</a></section>
+    <footer><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 40 10v12c0 10-6.8 17.5-16 22C14.8 39.5 8 32 8 22V10L24 4Z" fill="currentColor"/><path d="m17 24 5 5 10-11" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">linka<span class="brand-dot">.</span></span></a><span>ЦАХИМ ОРЧНОО УХААЛГААР ХАМГААЛЪЯ <span class="footer-star">✳</span></span><span>© 2026 LINKA PROJECT</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
