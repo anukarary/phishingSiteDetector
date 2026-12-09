@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import joblib
-import pandas as pd
+import numpy as np
 import requests
 from bs4 import BeautifulSoup
 from flask import Flask, jsonify, request
@@ -135,8 +135,8 @@ def scan():
         missing = [name for name in feature_names if name not in features]
         if missing:
             raise ScanError("Model-ийн шаардлагатай feature дутуу байна.")
-        row = pd.DataFrame([[features[name] for name in feature_names]], columns=feature_names)
-        probability = float(model.predict_proba(row)[0][1])
+        row = np.asarray([[features[name] for name in feature_names]], dtype=np.float32)
+        probability = float(model.get_booster().inplace_predict(row, validate_features=False)[0])
         soup = BeautifulSoup(html, "html.parser")
         return jsonify({
             "url": url,

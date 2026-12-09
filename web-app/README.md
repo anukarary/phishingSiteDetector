@@ -21,7 +21,7 @@ Install a current Vercel CLI, then run from the repository root:
 npx vercel@latest dev --local
 ```
 
-The CLI runs both services and injects the binding for local calls. The ML service uses the included `xgboost.pkl` and `feature_names.pkl`; its requirements are kept in `ml/requirements.txt`.
+The CLI runs both services and injects the binding for local calls. The ML service uses the included `xgboost.pkl` and `feature_names.pkl`; its CPU-only runtime dependencies are kept in `ml/requirements.txt`.
 
 ## MVP limits
 

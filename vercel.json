@@ -9,7 +9,7 @@
         "server.py": {
           "maxDuration": 60,
           "includeFiles": "models/{xgboost.pkl,feature_names.pkl}",
-          "excludeFiles": "{dataset/**,results/**,models/ensemble.pkl,models/random_forest.pkl,**/__pycache__/**,**/*.pyc}"
+          "excludeFiles": "{dataset/**,results/**,ml/dataset/**,ml/results/**,**/dataset/**,**/results/**,models/ensemble.pkl,models/random_forest.pkl,ml/models/ensemble.pkl,ml/models/random_forest.pkl,**/__pycache__/**,**/*.pyc,**/*.csv,**/*.png}"
         }
       }
     },
