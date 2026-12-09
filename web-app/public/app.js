@@ -43,6 +43,46 @@ function showResult(data) {
   result.hidden = false;
 }
 
+function getValidUrl(value) {
+  const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new Error('Хаягийн хэлбэр буруу байна. Жишээ нь example.com гэж оруулна уу.');
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname.includes('.')) {
+    throw new Error('Бүтэн вэб хаяг оруулна уу. Жишээ нь example.com');
+  }
+  return parsed;
+}
+
+async function backendAvailable() {
+  try {
+    const response = await fetch('/api/health', { cache: 'no-store' });
+    if (response.status === 404 || response.status === 405) return false;
+    const data = await response.json();
+    if (data.ready) return true;
+    throw new Error('Backend ажиллаж байгаа ч XGBoost model бэлэн биш байна.');
+  } catch (error) {
+    if (error instanceof SyntaxError || error instanceof TypeError) return false;
+    throw error;
+  }
+}
+
+function showDemoResult(parsed) {
+  result.className = 'result-card demo';
+  result.innerHTML = `
+    <div class="result-head">
+      <span class="result-symbol" aria-hidden="true">✓</span>
+      <div><h2 id="result-title">Хаягийн хэлбэр зөв байна</h2>
+      <p class="result-domain">${escapeHTML(parsed.hostname)}</p>
+      <p>Энэ бол frontend MVP preview. Backend холбогдоогүй тул AI загварын ангилал, эрсдэлийн оноо гаргаагүй.</p></div>
+    </div>
+    <p class="result-warning">Танихгүй холбоосыг нээх, хувийн мэдээлэл оруулахдаа болгоомжлоорой.</p>`;
+  result.hidden = false;
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const value = input.value.trim();
@@ -58,9 +98,19 @@ form.addEventListener('submit', async (event) => {
   scanner.setAttribute('aria-busy', 'true');
   button.disabled = true;
   buttonLabel.textContent = 'Холбогдож байна';
-  showMessage('Хуудаст холбогдож, 26 шинжийг шалгаж байна. Хуудас удаан ачаалж магадгүй.', 'info');
+  showMessage('Холбоос шалгах тохиргоог бэлдэж байна…', 'info');
 
   try {
+    const parsed = getValidUrl(value);
+    if (!(await backendAvailable())) {
+      showDemoResult(parsed);
+      message.className = 'scan-message';
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      return;
+    }
+
+    showMessage('Хуудаст холбогдож, 26 шинжийг шалгаж байна. Хуудас удаан ачаалж магадгүй.', 'info');
     const response = await fetch('/api/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

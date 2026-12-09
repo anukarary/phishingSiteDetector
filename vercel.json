@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "ml": {
+      "root": "ml",
+      "framework": "flask",
+      "entrypoint": "server:app",
+      "functions": {
+        "server.py": {
+          "maxDuration": 60,
+          "includeFiles": [
+            "models/xgboost.pkl",
+            "models/feature_names.pkl"
+          ],
+          "excludeFiles": "{dataset/**,results/**,models/ensemble.pkl,models/random_forest.pkl,**/__pycache__/**,**/*.pyc}"
+        }
+      }
+    },
+    "web-app": {
+      "root": "web-app",
+      "framework": "flask",
+      "entrypoint": "server:app",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "ml",
+          "format": "url",
+          "env": "ML_SERVICE_URL"
+        }
+      ],
+      "functions": {
+        "server.py": {
+          "maxDuration": 60
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "web-app"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web-app"
+      }
+    }
+  ]
+}
