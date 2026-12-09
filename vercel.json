@@ -8,10 +8,7 @@
       "functions": {
         "server.py": {
           "maxDuration": 60,
-          "includeFiles": [
-            "models/xgboost.pkl",
-            "models/feature_names.pkl"
-          ],
+          "includeFiles": "models/{xgboost.pkl,feature_names.pkl}",
           "excludeFiles": "{dataset/**,results/**,models/ensemble.pkl,models/random_forest.pkl,**/__pycache__/**,**/*.pyc}"
         }
       }
